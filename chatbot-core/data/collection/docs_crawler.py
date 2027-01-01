@@ -2,7 +2,7 @@
 
 import json
 import os
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -48,7 +48,8 @@ non_canonic_content_urls = set()
 
 
 def normalize_url(url):
-    """Normalize URL by adding trailing slash for non-HTML pages."""
+    """Treat section links as one page before normalizing its trailing slash."""
+    url = urldefrag(url).url
     if '.html' not in url and not url.endswith('/'):
         url += '/'
     return url
